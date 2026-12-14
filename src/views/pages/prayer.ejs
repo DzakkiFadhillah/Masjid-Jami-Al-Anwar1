@@ -1,0 +1,10 @@
+<!doctype html><html lang="id"><head><%- include('../partials/head') %></head><body>
+<%- include('../partials/header') %>
+<main>
+  <section class="page-hero"><div class="container"><span class="eyebrow"><%= hijriDate %></span><h1>Jadwal Sholat</h1><p>Jadwal diperbarui otomatis dari Aladhan. Jika layanan tidak tersedia, waktu dihitung secara lokal.</p></div></section>
+  <section class="section"><div class="container prayer-page">
+    <div class="prayer-summary"><span class="eyebrow">Hari ini</span><h2><%= new Intl.DateTimeFormat('id-ID', { dateStyle: 'full', timeZone: site.timezone }).format(new Date()) %></h2><p>Waktu setempat: <%= site.timezone %></p><div class="countdown-box"><span>Menuju <strong><%= prayerData.nextPrayer.name %></strong></span><time data-countdown data-next-at="<%= prayerData.nextPrayer.time %>">Memuat hitung mundur…</time></div></div>
+    <div class="table-wrap"><table class="prayer-table"><thead><tr><th>Waktu sholat</th><th>Jam</th></tr></thead><tbody><% prayerData.displayTimes.forEach((item, index) => { %><tr data-prayer-row data-prayer-name="<%= item.name %>" data-prayer-at="<%= prayerData.prayers[index].time %>"><th scope="row"><%= item.name %></th><td><%= item.time %></td></tr><% }) %></tbody></table></div>
+    <p class="small-note">Sumber jadwal: <%= prayerData.source %>. Waktu dapat berbeda beberapa menit sesuai metode perhitungan dan kondisi setempat.</p>
+  </div></section>
+</main><%- include('../partials/footer') %><script src="/js/main.js" defer></script></body></html>

@@ -1,0 +1,39 @@
+<footer class="site-footer">
+  <svg class="footer-ornament" aria-hidden="true" viewBox="0 0 120 120">
+    <path d="M60 2 75 45 118 60 75 75 60 118 45 75 2 60 45 45Z M60 24 68 52 96 60 68 68 60 96 52 68 24 60 52 52Z M0 0 24 24m72 72 24 24m0-120L96 24M24 96 0 120" fill="none" stroke="currentColor" stroke-width="1"/>
+  </svg>
+  <div class="container footer-grid">
+    <div>
+      <a class="brand brand-footer" href="/"><img class="brand-mark" src="/img/Logo/LogoMasjid.png" alt="" width="48" height="48"><span><strong><%= site.name %></strong><small><%= site.tagline %></small></span></a>
+      <p>Tempat ibadah, menuntut ilmu, dan merajut kepedulian.</p>
+    </div>
+    <div><h2>Hubungi kami</h2><% if (!currentPath.startsWith('/admin') && currentPath !== '/') { %><p><%= site.address %></p><% } %><p><a href="tel:<%= site.phone.replace(/\s/g, '') %>"><%= site.phone %></a></p><p><a href="mailto:<%= site.email %>"><%= site.email %></a></p></div>
+    <div><h2>Tautan</h2><p><a href="/jadwal-sholat">Jadwal sholat</a></p><p><a href="/donasi">Infaq & donasi</a></p><p><a href="/admin/login">Admin</a></p></div>
+  </div>
+  <div class="container footer-bottom"><span>© <%= new Date().getFullYear() %> <%= site.name %></span><span>Dibangun untuk jamaah dan masyarakat.</span></div>
+</footer>
+<% if (!currentPath.startsWith('/admin')) { %>
+  <nav class="floating-quick-actions" aria-label="Aksi cepat">
+    <a class="floating-quick-action floating-quick-action--donate" href="/donasi" aria-label="Lihat informasi infaq dan donasi" title="Infaq & Donasi">
+      <svg aria-hidden="true" viewBox="0 0 32 28">
+        <path d="M16 11.4S9.1 7 9.1 4.1a3.1 3.1 0 0 1 5.3-2.2L16 3.5l1.6-1.6a3.1 3.1 0 0 1 5.3 2.2c0 2.9-6.9 7.3-6.9 7.3Z"/>
+        <path d="m7.2 17.4 5.3-2.7a6.1 6.1 0 0 1 4.1-.5l4.7 1.1 3.5-1.8a1.9 1.9 0 0 1 2.5.7 1.8 1.8 0 0 1-.7 2.5l-5.5 3.2a9.5 9.5 0 0 1-6.7 1l-5.7-1.1-1.5.5"/>
+        <path d="m20.8 15.3 5.7-3a1.8 1.8 0 0 1 2.4.7 1.8 1.8 0 0 1-.7 2.4M18.5 15l4.3-2.6a1.8 1.8 0 0 1 2.4.6M2.5 16.9l4.2-1.2 2.1 7.1-4.2 1.2z"/>
+      </svg>
+      <span>Infaq &amp; Donasi</span>
+    </a>
+    <a class="floating-quick-action floating-quick-action--whatsapp" href="<%= whatsappUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp dengan DKM" data-tooltip="Chat DKM">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.04 2a9.85 9.85 0 0 0-8.48 14.86L2.2 22l5.28-1.38A9.93 9.93 0 1 0 12.04 2Zm0 18.06a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.13.82.84-3.05-.2-.32a8.14 8.14 0 1 1 6.92 3.86Zm4.47-6.1c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.12-1.06-.39-2.02-1.24-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.38.11-.5.11-.11.25-.3.37-.44.12-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.07-.12-.57-1.38-.78-1.9-.2-.5-.41-.43-.57-.44h-.49c-.17 0-.45.06-.68.32-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.12.17 1.77 2.7 4.29 3.79.6.26 1.07.42 1.44.54.6.19 1.15.16 1.59.1.49-.08 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.1-.23-.17-.48-.29Z"/></svg>
+      <span>Chat WhatsApp</span>
+    </a>
+  </nav>
+  <div class="site-splash" data-splash role="dialog" aria-modal="true" aria-label="Selamat datang di Masjid Jami Al Anwar" aria-hidden="true">
+    <img class="brand-mark site-splash__logo" src="/img/Logo/LogoMasjid.png" alt="" width="112" height="112">
+    <span class="site-splash__welcome">Selamat datang di situs resmi</span>
+    <strong><%= site.name %></strong>
+    <button type="button" data-splash-skip>Lewati</button>
+  </div>
+<% } %>
+<div class="scroll-progress" data-scroll-progress role="progressbar" aria-label="Kemajuan membaca" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+<button class="back-to-top" type="button" data-back-to-top aria-label="Kembali ke atas" tabindex="-1">↑</button>
+<script src="/js/effects.js" defer></script>

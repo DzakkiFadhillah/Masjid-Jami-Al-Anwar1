@@ -1,0 +1,25 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="<%= site.name %> - Beranda">
+      <img class="brand-mark" src="/img/Logo/LogoMasjid.png" alt="" width="48" height="48">
+      <span><strong><%= site.name %></strong><small><%= site.tagline %></small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="primary-navigation" data-nav-toggle>
+      <span aria-hidden="true">☰</span>
+    </button>
+    <nav class="site-nav" id="primary-navigation" data-nav>
+      <% site.navigation.forEach((item) => { %>
+        <% if (item.href) { %>
+          <% const isCurrent = currentPath === item.href || (item.href === '/berita' && currentPath.startsWith('/berita/')); %>
+          <a href="<%= item.href %>" class="<%= isCurrent ? 'active' : '' %>"<% if (isCurrent) { %> aria-current="page"<% } %>><%= item.label %></a>
+        <% } else { %>
+          <span class="nav-placeholder" aria-disabled="true"><%= item.label %></span>
+        <% } %>
+      <% }) %>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Aktifkan mode gelap" aria-pressed="false">
+        <span aria-hidden="true" data-theme-icon>☾</span><span data-theme-label>Mode gelap</span>
+      </button>
+      <a class="nav-featured<%= currentPath === '/profil-dkm' ? ' active' : '' %>" href="/profil-dkm"<% if (currentPath === '/profil-dkm') { %> aria-current="page"<% } %>>Profile DKM</a>
+    </nav>
+  </div>
+</header>

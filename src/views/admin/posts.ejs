@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head><%- include('../partials/head') %></head>
+<body>
+  <%- include('../partials/header') %>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <a class="text-link" href="/admin">← Dashboard</a>
+        <h1>Kelola berita</h1>
+        <p>Buat, perbarui, dan atur penerbitan berita masjid.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container admin-content">
+        <div class="form-card">
+          <h2>Tulis berita</h2>
+          <%- include('../partials/alerts', { success: editingId ? '' : success, errors: editingId ? [] : errors }) %>
+          <% const newValues = editingId ? {} : values; %>
+          <form action="/admin/berita" method="post" enctype="multipart/form-data" class="stack-form">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <label for="title">Judul</label>
+            <input id="title" name="title" minlength="5" maxlength="150" value="<%= newValues.title || '' %>" required>
+            <label for="excerpt">Ringkasan</label>
+            <textarea id="excerpt" name="excerpt" rows="3" minlength="10" maxlength="300" required><%= newValues.excerpt || '' %></textarea>
+            <label for="body">Isi berita</label>
+            <textarea id="body" name="body" rows="9" minlength="20" maxlength="20000" required><%= newValues.body || '' %></textarea>
+            <label for="image">Gambar (JPG, PNG, WebP)</label>
+            <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+            <label class="checkbox-label"><input type="checkbox" name="published" <%= newValues.published === undefined || newValues.published === 'on' ? 'checked' : '' %>> Terbitkan berita</label>
+            <button class="button button-primary" type="submit">Simpan berita</button>
+          </form>
+        </div>
+
+        <div class="admin-list">
+          <h2>Berita tersimpan</h2>
+          <% if (posts.length) { %>
+            <div class="admin-content-list">
+              <% posts.forEach((post) => { %>
+                <% const editValues = editingId === post.id ? values : post; %>
+                <article class="admin-content-item">
+                  <div class="admin-content-item__heading">
+                    <% if (post.image) { %><img src="<%= post.image %>" alt="" width="96" height="72" loading="lazy"><% } %>
+                    <div><h3><%= post.title %></h3><span class="badge <%= post.published ? 'badge-success' : '' %>"><%= post.published ? 'Terbit' : 'Draf' %></span></div>
+                  </div>
+                  <details <%= editingId === post.id ? 'open' : '' %>>
+                    <summary>Edit berita</summary>
+                    <% if (editingId === post.id) { %><%- include('../partials/alerts', { success: '', errors }) %><% } %>
+                    <form action="/admin/berita/<%= post.id %>" method="post" enctype="multipart/form-data" class="stack-form">
+                      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                      <label for="post-title-<%= post.id %>">Judul</label>
+                      <input id="post-title-<%= post.id %>" name="title" minlength="5" maxlength="150" value="<%= editValues.title %>" required>
+                      <label for="post-excerpt-<%= post.id %>">Ringkasan</label>
+                      <textarea id="post-excerpt-<%= post.id %>" name="excerpt" rows="3" minlength="10" maxlength="300" required><%= editValues.excerpt %></textarea>
+                      <label for="post-body-<%= post.id %>">Isi berita</label>
+                      <textarea id="post-body-<%= post.id %>" name="body" rows="9" minlength="20" maxlength="20000" required><%= editValues.body %></textarea>
+                      <% if (post.image) { %><img class="admin-content-item__preview" src="<%= post.image %>" alt="Gambar berita saat ini" loading="lazy"><% } %>
+                      <label for="post-image-<%= post.id %>">Ganti gambar (opsional)</label>
+                      <input id="post-image-<%= post.id %>" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+                      <label class="checkbox-label"><input type="checkbox" name="published" <%= editValues.published === 1 || editValues.published === 'on' ? 'checked' : '' %>> Terbitkan berita</label>
+                      <button class="button button-primary" type="submit">Simpan perubahan</button>
+                    </form>
+                  </details>
+                  <form action="/admin/berita/<%= post.id %>/hapus" method="post">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button class="button button-outline" type="submit">Hapus berita</button>
+                  </form>
+                </article>
+              <% }) %>
+            </div>
+          <% } else { %><p class="empty-state">Belum ada berita.</p><% } %>
+        </div>
+      </div>
+    </section>
+  </main>
+  <%- include('../partials/footer') %>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

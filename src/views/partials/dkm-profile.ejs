@@ -1,0 +1,132 @@
+<% const compact = typeof compactProfile !== 'undefined' && compactProfile; %>
+<% const chairmanPhoto = typeof chairman !== 'undefined' && chairman ? (chairman.photoUrl || '/img/pengurus/abi-mursyid.png') : ''; %>
+<section class="dkm-section <%= compact ? 'dkm-section--compact' : '' %>" data-dkm-profile>
+  <svg class="dkm-pattern" aria-hidden="true" viewBox="0 0 120 120">
+    <path d="M60 2 75 45 118 60 75 75 60 118 45 75 2 60 45 45Z M60 24 68 52 96 60 68 68 60 96 52 68 24 60 52 52Z M0 0 24 24m72 72 24 24m0-120L96 24M24 96 0 120" fill="none" stroke="currentColor" stroke-width="1"/>
+  </svg>
+  <div class="container dkm-container">
+    <header class="dkm-heading">
+      <span class="eyebrow">Mengenal pengurus</span>
+      <h2>Profile DKM</h2>
+      <p>Dewan Kemakmuran Masjid Jami' Al Anwar</p>
+      <span class="dkm-heading__ornament" aria-hidden="true"></span>
+    </header>
+
+    <% if (compact) { %>
+      <div class="dkm-compact-grid">
+        <% members.slice(0, 4).forEach((person) => { %>
+          <% const memberPhoto = person.tingkat === 1 ? (person.photoUrl || '/img/pengurus/abi-mursyid.png') : person.photoUrl; %>
+          <article class="dkm-card dkm-card--compact" data-dkm-card>
+            <button class="dkm-card__open" type="button"
+              data-dkm-open
+              data-member-name="<%= person.nama %>"
+              data-member-role="<%= person.jabatan %>"
+              data-member-term="<%= person.masa_bakti || 'Masa bakti belum ditentukan' %>"
+              data-member-task="<%= person.tugas %>"
+              data-member-photo="<%= memberPhoto %>"
+              data-member-alt="Foto <%= person.nama %>, <%= person.jabatan %>">
+              <span class="dkm-card__avatar dkm-card__avatar--small">
+                <% if (memberPhoto) { %><img src="<%= memberPhoto %>" alt="Foto <%= person.nama %>, <%= person.jabatan %>" width="600" height="750" <%= person.tingkat === 1 ? 'fetchpriority="high"' : 'loading="lazy"' %> decoding="async">
+                <% } else { %><span class="dkm-avatar-fallback" aria-hidden="true"><svg viewBox="0 0 64 72"><circle cx="32" cy="22" r="13"/><path d="M8 68c1-18 10-28 24-28s23 10 24 28Z"/></svg><b><%= person.initials %></b></span><% } %>
+              </span>
+              <span class="dkm-card__name"><%= person.nama %></span>
+              <span class="dkm-card__role"><%= person.jabatan %></span>
+            </button>
+            <% if (person.whatsappUrl) { %><a class="dkm-whatsapp" href="<%= person.whatsappUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp <%= person.nama %>"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.04 2a9.85 9.85 0 0 0-8.48 14.86L2.2 22l5.28-1.38A9.93 9.93 0 1 0 12.04 2Zm0 18.06a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.13.82.84-3.05-.2-.32a8.14 8.14 0 1 1 6.92 3.86Zm4.47-6.1c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.12-1.06-.39-2.02-1.24-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.38.11-.5.11-.11.25-.3.37-.44.12-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.07-.12-.57-1.38-.78-1.9-.2-.5-.41-.43-.57-.44h-.49c-.17 0-.45.06-.68.32-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.12.17 1.77 2.7 4.29 3.79.6.26 1.07.42 1.44.54.6.19 1.15.16 1.59.1.49-.08 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.1-.23-.17-.48-.29Z"/></svg> Chat WhatsApp</a><% } %>
+          </article>
+        <% }) %>
+      </div>
+      <a class="dkm-more-link" href="/profil-dkm">Lihat seluruh struktur DKM <span aria-hidden="true">→</span></a>
+    <% } else { %>
+      <% if (chairman) { %>
+        <article class="dkm-chairman" data-dkm-card data-dkm-chairman>
+          <button class="dkm-chairman__open" type="button"
+            aria-label="<%= chairman.nama %>, Ketua DKM Masjid Jami' Al Anwar"
+            data-dkm-open
+            data-member-name="<%= chairman.nama %>"
+            data-member-role="Ketua DKM Masjid Jami' Al Anwar"
+            data-member-term="<%= chairman.masa_bakti || 'Masa bakti belum ditentukan' %>"
+            data-member-task="<%= chairman.tugas %>"
+            data-member-photo="<%= chairmanPhoto %>"
+            data-member-alt="Foto <%= chairman.nama %>, Ketua DKM Masjid Jami' Al Anwar">
+            <span class="dkm-chairman__frame">
+              <% if (chairmanPhoto) { %><img src="<%= chairmanPhoto %>" alt="Foto <%= chairman.nama %>, Ketua DKM Masjid Jami' Al Anwar" width="600" height="750" fetchpriority="high" decoding="async">
+              <% } else { %><span class="dkm-avatar-fallback dkm-avatar-fallback--chair"><svg viewBox="0 0 64 72" aria-hidden="true"><circle cx="32" cy="22" r="13"/><path d="M8 68c1-18 10-28 24-28s23 10 24 28Z"/></svg><b><%= chairman.initials %></b></span><% } %>
+            </span>
+            <span class="dkm-chairman__name" data-dkm-chair-name><%= chairman.nama %></span>
+            <span class="dkm-chairman__role" data-dkm-chair-role>Ketua DKM Masjid Jami' Al Anwar</span>
+            <span class="dkm-chairman__term"><%= chairman.masa_bakti || 'Masa bakti belum ditentukan' %></span>
+          </button>
+          <% if (chairman.whatsappUrl) { %><a class="dkm-whatsapp dkm-whatsapp--chair" href="<%= chairman.whatsappUrl %>" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.04 2a9.85 9.85 0 0 0-8.48 14.86L2.2 22l5.28-1.38A9.93 9.93 0 1 0 12.04 2Zm0 18.06a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.13.82.84-3.05-.2-.32a8.14 8.14 0 1 1 6.92 3.86Zm4.47-6.1c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.12-1.06-.39-2.02-1.24-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.38.11-.5.11-.11.25-.3.37-.44.12-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.07-.12-.57-1.38-.78-1.9-.2-.5-.41-.43-.57-.44h-.49c-.17 0-.45.06-.68.32-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.12.17 1.77 2.7 4.29 3.79.6.26 1.07.42 1.44.54.6.19 1.15.16 1.59.1.49-.08 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.1-.23-.17-.48-.29Z"/></svg> Chat WhatsApp</a><% } %>
+        </article>
+      <% } else { %>
+        <p class="dkm-empty">Profile ketua DKM belum tersedia.</p>
+      <% } %>
+
+      <svg class="dkm-connectors" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+        <path data-dkm-line d="M500 0V43M170 43H830M170 43V100M500 43V100M830 43V100"/>
+      </svg>
+      <div class="dkm-level-two" aria-label="Pengurus inti">
+        <% members.filter((person) => person.tingkat === 2).forEach((person) => { %>
+          <article class="dkm-card dkm-card--level-two <%= person.jabatan.toLowerCase().includes('sekretaris') ? 'is-secretary' : person.jabatan.toLowerCase().includes('wakil') ? 'is-deputy' : person.jabatan.toLowerCase().includes('bendahara') ? 'is-treasurer' : '' %>" data-dkm-card>
+            <button class="dkm-card__open" type="button"
+              data-dkm-open
+              data-member-name="<%= person.nama %>"
+              data-member-role="<%= person.jabatan %>"
+              data-member-term="<%= person.masa_bakti || 'Masa bakti belum ditentukan' %>"
+              data-member-task="<%= person.tugas %>"
+              data-member-photo="<%= person.photoUrl %>"
+              data-member-alt="Foto <%= person.nama %>, <%= person.jabatan %>">
+              <span class="dkm-card__avatar">
+                <% if (person.photoUrl) { %><img src="<%= person.photoUrl %>" alt="Foto <%= person.nama %>, <%= person.jabatan %>" width="600" height="750" loading="lazy" decoding="async">
+                <% } else { %><span class="dkm-avatar-fallback" aria-hidden="true"><svg viewBox="0 0 64 72"><circle cx="32" cy="22" r="13"/><path d="M8 68c1-18 10-28 24-28s23 10 24 28Z"/></svg><b><%= person.initials %></b></span><% } %>
+              </span>
+              <span class="dkm-card__name"><%= person.nama %></span>
+              <span class="dkm-card__role"><%= person.jabatan %></span>
+              <span class="dkm-card__term"><%= person.masa_bakti || 'Masa bakti belum ditentukan' %></span>
+            </button>
+            <% if (person.whatsappUrl) { %><a class="dkm-whatsapp" href="<%= person.whatsappUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp <%= person.nama %>"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.04 2a9.85 9.85 0 0 0-8.48 14.86L2.2 22l5.28-1.38A9.93 9.93 0 1 0 12.04 2Zm0 18.06a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.13.82.84-3.05-.2-.32a8.14 8.14 0 1 1 6.92 3.86Zm4.47-6.1c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.12-1.06-.39-2.02-1.24-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.38.11-.5.11-.11.25-.3.37-.44.12-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.07-.12-.57-1.38-.78-1.9-.2-.5-.41-.43-.57-.44h-.49c-.17 0-.45.06-.68.32-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.12.17 1.77 2.7 4.29 3.79.6.26 1.07.42 1.44.54.6.19 1.15.16 1.59.1.49-.08 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.1-.23-.17-.48-.29Z"/></svg> Chat WhatsApp</a><% } %>
+          </article>
+        <% }) %>
+      </div>
+
+      <div class="dkm-level-three" aria-label="Divisi dan imam">
+        <% members.filter((person) => person.tingkat === 3).forEach((person) => { %>
+          <article class="dkm-card dkm-card--level-three" data-dkm-card>
+            <button class="dkm-card__open" type="button"
+              data-dkm-open
+              data-member-name="<%= person.nama %>"
+              data-member-role="<%= person.jabatan %>"
+              data-member-term="<%= person.masa_bakti || 'Masa bakti belum ditentukan' %>"
+              data-member-task="<%= person.tugas %>"
+              data-member-photo="<%= person.photoUrl %>"
+              data-member-alt="Foto <%= person.nama %>, <%= person.jabatan %>">
+              <span class="dkm-card__avatar dkm-card__avatar--small">
+                <% if (person.photoUrl) { %><img src="<%= person.photoUrl %>" alt="Foto <%= person.nama %>, <%= person.jabatan %>" width="600" height="750" loading="lazy" decoding="async">
+                <% } else { %><span class="dkm-avatar-fallback" aria-hidden="true"><svg viewBox="0 0 64 72"><circle cx="32" cy="22" r="13"/><path d="M8 68c1-18 10-28 24-28s23 10 24 28Z"/></svg><b><%= person.initials %></b></span><% } %>
+              </span>
+              <span class="dkm-card__name"><%= person.nama %></span>
+              <span class="dkm-card__role"><%= person.jabatan %></span>
+            </button>
+            <% if (person.whatsappUrl) { %><a class="dkm-whatsapp" href="<%= person.whatsappUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp <%= person.nama %>"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.04 2a9.85 9.85 0 0 0-8.48 14.86L2.2 22l5.28-1.38A9.93 9.93 0 1 0 12.04 2Zm0 18.06a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.13.82.84-3.05-.2-.32a8.14 8.14 0 1 1 6.92 3.86Zm4.47-6.1c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.12-1.06-.39-2.02-1.24-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.38.11-.5.11-.11.25-.3.37-.44.12-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.07-.12-.57-1.38-.78-1.9-.2-.5-.41-.43-.57-.44h-.49c-.17 0-.45.06-.68.32-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.12.17 1.77 2.7 4.29 3.79.6.26 1.07.42 1.44.54.6.19 1.15.16 1.59.1.49-.08 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.1-.23-.17-.48-.29Z"/></svg> Chat WhatsApp</a><% } %>
+          </article>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+
+  <div class="dkm-modal" data-dkm-modal role="dialog" aria-modal="true" aria-labelledby="dkm-modal-name" aria-hidden="true">
+    <div class="dkm-modal__panel" tabindex="-1">
+      <button class="dkm-modal__close" type="button" data-dkm-close aria-label="Tutup detail pengurus">×</button>
+      <div class="dkm-modal__photo" data-dkm-modal-photo></div>
+      <div class="dkm-modal__content">
+        <span class="eyebrow">Profile pengurus</span>
+        <h2 id="dkm-modal-name" data-dkm-modal-name></h2>
+        <p class="dkm-modal__role" data-dkm-modal-role></p>
+        <p data-dkm-modal-term></p>
+        <p data-dkm-modal-task></p>
+        <a class="dkm-whatsapp dkm-whatsapp--modal" data-dkm-modal-whatsapp hidden target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.04 2a9.85 9.85 0 0 0-8.48 14.86L2.2 22l5.28-1.38A9.93 9.93 0 1 0 12.04 2Zm0 18.06a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.13.82.84-3.05-.2-.32a8.14 8.14 0 1 1 6.92 3.86Zm4.47-6.1c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.12-1.06-.39-2.02-1.24-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.38.11-.5.11-.11.25-.3.37-.44.12-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.07-.12-.57-1.38-.78-1.9-.2-.5-.41-.43-.57-.44h-.49c-.17 0-.45.06-.68.32-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.12.17 1.77 2.7 4.29 3.79.6.26 1.07.42 1.44.54.6.19 1.15.16 1.59.1.49-.08 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.1-.23-.17-.48-.29Z"/></svg> Chat WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
