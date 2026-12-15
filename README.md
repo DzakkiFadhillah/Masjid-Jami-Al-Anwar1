@@ -1,45 +1,46 @@
 # Masjid Jami Al Anwar
 
 <p align="center">
-  <img src="public/img/logo.png" width="100" alt="Logo Masjid Jami Al Anwar">
+  <img src="public/img/Logo/LogoMasjid.png" width="115" alt="Logo Masjid Jami Al Anwar">
 </p>
 
-<h3 align="center">Masjid Jami Al Anwar</h3>
+<h3 align="center">MASJID JAMI AL ANWAR</h3>
 
 <p align="center">
-  Website resmi masjid untuk menyajikan informasi, kegiatan, jadwal ibadah, dan pengelolaan konten secara digital.
+  Website informasi dan pengelolaan masjid berbasis web untuk mendukung penyampaian informasi, kegiatan, serta layanan digital masjid.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Node.js-Backend-339933?style=flat-square&logo=nodedotjs&logoColor=white">
+  <img src="https://img.shields.io/badge/Node.js-Runtime-339933?style=flat-square&logo=nodedotjs&logoColor=white">
   <img src="https://img.shields.io/badge/Express.js-Framework-000000?style=flat-square&logo=express&logoColor=white">
-  <img src="https://img.shields.io/badge/EJS-Template-B4CA65?style=flat-square">
+  <img src="https://img.shields.io/badge/EJS-Templating-B4CA65?style=flat-square">
   <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=flat-square&logo=sqlite&logoColor=white">
+  <img src="https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=black">
 </p>
 
 ---
 
 ## Overview
 
-Masjid Jami Al Anwar merupakan aplikasi website berbasis server-rendered yang dikembangkan untuk mendukung penyampaian informasi masjid dan pengelolaan konten secara terpusat.
+Masjid Jami Al Anwar merupakan aplikasi website berbasis server-rendered yang dikembangkan untuk mendukung digitalisasi informasi dan pengelolaan konten masjid.
 
 Website ini menyediakan informasi profil masjid, berita, galeri kegiatan, jadwal sholat, informasi pengurus DKM, serta layanan kontak dan minat donasi.
 
-Selain halaman publik, tersedia dashboard administrator untuk mengelola informasi dan konten website melalui satu sistem.
+Selain halaman publik, aplikasi dilengkapi dashboard administrator untuk mengelola informasi dan konten website secara terpusat.
 
 ## Technology Stack
 
 | Technology | Description |
 |:--|:--|
-| Node.js | Runtime environment |
-| Express.js | Backend web framework |
-| EJS | Server-side templating |
-| SQLite | Relational database |
-| better-sqlite3 | Database driver |
-| HTML5 | Page structure |
-| CSS3 | Interface styling |
-| JavaScript | Client-side functionality |
-| Adhan | Local prayer time calculation |
+| Node.js | JavaScript Runtime |
+| Express.js | Backend Framework |
+| EJS | Server-side Templating |
+| SQLite | Relational Database |
+| better-sqlite3 | Database Driver |
+| HTML5 | Page Structure |
+| CSS3 | Interface Styling |
+| JavaScript | Client-side Functionality |
+| Adhan | Prayer Time Calculation |
 
 ## Features
 
@@ -54,47 +55,53 @@ Selain halaman publik, tersedia dashboard administrator untuk mengelola informas
 - **Contact** — Formulir pesan dan komunikasi.
 - **Donation** — Informasi infaq dan minat donasi.
 
-### Administration
+### Admin Dashboard
 
-- Authentication untuk administrator.
+- Administrator authentication.
 - Dashboard pengelolaan konten.
 - CRUD berita dan galeri.
 - Pengelolaan data pengurus DKM.
 - Upload dan optimasi gambar ke format WebP.
-- Pengelolaan data melalui SQLite.
+- Pengelolaan data menggunakan SQLite.
 
 ### Additional Capabilities
 
 - Integrasi API Aladhan dengan perhitungan lokal sebagai fallback.
-- Konfigurasi lokasi, koordinat, metode perhitungan, dan zona waktu.
-- Parser CSV untuk impor data kegiatan.
-- Tanggal Hijriyah menggunakan `Intl.DateTimeFormat`.
+- Konfigurasi koordinat, zona waktu, dan metode perhitungan jadwal sholat.
+- Kalender Hijriyah menggunakan `Intl.DateTimeFormat`.
+- Import data kegiatan melalui CSV.
 
 ## Project Structure
 
 ```text
 masjid-jami-al-anwar/
 │
-├── migrations/          # Database migrations
+├── migrations/
+│
 ├── public/
-│   ├── css/             # Stylesheets
-│   ├── js/              # Client-side scripts
-│   ├── img/             # Static images
-│   └── uploads/         # Uploaded media
+│   ├── css/
+│   ├── img/
+│   │   ├── Logo/
+│   │   │   └── LogoMasjid.png
+│   │   ├── masjid/
+│   │   └── pengurus/
+│   ├── js/
+│   └── uploads/
 │
 ├── src/
+│   ├── config/
+│   ├── controllers/
 │   ├── db/
-│   │   └── schema.sql   # Database schema
 │   └── services/
 │       └── import-csv.js
 │
-├── views/               # EJS templates
-├── .env.example         # Environment configuration
+├── views/
+├── .env.example
 ├── package.json
 └── README.md
 ```
 
-*Struktur di atas merupakan gambaran direktori utama, bukan daftar seluruh file proyek.*
+*Struktur di atas merupakan gambaran direktori utama proyek.*
 
 ## Requirements
 
@@ -113,13 +120,13 @@ git clone <repository-url>
 cd masjid-jami-al-anwar
 ```
 
-### 2. Configure Environment
+### 2. Environment Configuration
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Sesuaikan konfigurasi `.env` dengan kebutuhan proyek, terutama lokasi masjid, koordinat, zona waktu, dan konfigurasi database.
+Sesuaikan konfigurasi `.env` dengan kebutuhan proyek, terutama lokasi masjid, koordinat, zona waktu, dan database.
 
 ### 3. Install Dependencies
 
@@ -134,13 +141,13 @@ npm run db:migrate
 npm run db:seed
 ```
 
-### 5. Start Development Server
+### 5. Run Development Server
 
 ```bash
 npm run dev
 ```
 
-Buka alamat berikut melalui browser:
+Buka website melalui browser:
 
 ```text
 http://localhost:3000
@@ -160,7 +167,7 @@ npm run admin:create
 
 Masukkan username dan kata sandi dengan panjang minimal 12 karakter.
 
-Setelah akun berhasil dibuat, akses halaman login melalui:
+Halaman login administrator:
 
 ```text
 /admin/login
@@ -177,7 +184,7 @@ Setelah akun berhasil dibuat, akses halaman login melalui:
 | `npm run db:seed` | Memasukkan data contoh |
 | `npm run admin:create` | Membuat akun administrator |
 
-## Database & Data Management
+## Database Management
 
 Database utama menggunakan SQLite dengan pengelolaan skema melalui direktori `migrations/`.
 
@@ -215,7 +222,7 @@ Informasi yang dapat diperbarui meliputi:
 
 Foto pengurus yang diunggah melalui dashboard akan diproses menjadi WebP dengan ukuran 600 × 750 piksel.
 
-**Catatan data:** Seed awal memasukkan Drs. KH. Mursyid Anwar dan Bpk. Rachman. Anggota lainnya merupakan data contoh yang perlu diperiksa dan disesuaikan sebelum website dipublikasikan.
+**Catatan:** Seed awal memasukkan Drs. KH. Mursyid Anwar dan Bpk. Rachman. Anggota lainnya merupakan data contoh yang perlu diperiksa dan disesuaikan sebelum website dipublikasikan.
 
 Foto seed menggunakan pola nama:
 
@@ -224,6 +231,26 @@ public/img/pengurus/<slug-nama>.jpg
 ```
 
 Jika foto belum tersedia, website akan menampilkan avatar pengganti.
+
+## CSV Import
+
+Parser kegiatan tersedia pada:
+
+```text
+src/services/import-csv.js
+```
+
+Format header CSV:
+
+```csv
+title,description,starts_at,location
+```
+
+Ketentuan impor:
+
+- Format waktu menggunakan ISO 8601.
+- Ukuran file maksimal 1 MB.
+- Maksimal 1.000 baris data.
 
 ## Security
 
@@ -239,33 +266,13 @@ Beberapa mekanisme keamanan yang diterapkan:
 - Output EJS menggunakan escaping.
 - Password administrator disimpan menggunakan hash bcrypt.
 
-## CSV Import
-
-Parser kegiatan tersedia pada:
-
-```text
-src/services/import-csv.js
-```
-
-Format header CSV yang digunakan:
-
-```csv
-title,description,starts_at,location
-```
-
-Ketentuan impor:
-
-- Format waktu menggunakan ISO 8601.
-- Ukuran file maksimal 1 MB.
-- Maksimal 1.000 baris data.
-
 ## Production Configuration
 
-Sebelum deployment, pastikan konfigurasi berikut sudah disesuaikan:
+Sebelum melakukan deployment, pastikan konfigurasi berikut sudah disesuaikan:
 
 - `NODE_ENV=production`
 - `SESSION_SECRET` menggunakan nilai acak minimal 32 karakter.
-- `DB_PATH` mengarah ke lokasi database yang persisten.
+- `DB_PATH` mengarah ke lokasi database persisten.
 - Detail identitas dan informasi website.
 - Koordinat masjid.
 - Zona waktu.
@@ -281,9 +288,11 @@ Database SQLite dan direktori `public/uploads` harus berada pada persistent volu
 ---
 
 <p align="center">
-  <strong>Masjid Jami Al Anwar</strong>
+  <img src="public/img/Logo/LogoMasjid.png" width="65" alt="Masjid Jami Al Anwar">
+  <br><br>
+  <strong>MASJID JAMI AL ANWAR</strong>
   <br>
   Digital Information & Mosque Management
   <br><br>
-  <sub>Built with Node.js, Express.js, EJS, and SQLite.</sub>
+  <sub>Built with Node.js · Express.js · EJS · SQLite</sub>
 </p>
