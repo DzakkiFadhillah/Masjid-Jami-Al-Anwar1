@@ -1,20 +1,39 @@
+
 # Masjid Jami Al Anwar
 
-\<p align="center">   \<img src="public/img/Logo/LogoMasjid.png" width="115" alt="Logo Masjid Jami Al Anwar"> \</p>
+<div align="center">
 
-\<h3 align="center">MASJID JAMI AL ANWAR\</h3>
+<table width="100%" bgcolor="#f0f7f2" style="border: 1px solid #d6e8da; border-radius: 12px;">
+<tr>
+<td align="center" style="padding: 35px 15px;">
 
-\<p align="center">
-&#x20; Website informasi dan pengelolaan masjid berbasis web untuk mendukung penyampaian informasi, kegiatan, serta layanan digital masjid.
-\</p>
+<img src="public/img/Logo/LogoMasjid.png" width="105" alt="Logo Masjid Jami Al Anwar">
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Node.js-Runtime-339933?style=flat-square&logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Node.js-Runtime-339933?style=flat-square\&logo=nodedotjs\&logoColor=white)">
-&#x20; \<img src="[https://img.shields.io/badge/Express.js-Framework-000000?style=flat-square&logo=express&logoColor=white](https://img.shields.io/badge/Express.js-Framework-000000?style=flat-square\&logo=express\&logoColor=white)">
-&#x20; \<img src="[https://img.shields.io/badge/EJS-Templating-B4CA65?style=flat-square](https://img.shields.io/badge/EJS-Templating-B4CA65?style=flat-square)">
-&#x20; \<img src="[https://img.shields.io/badge/SQLite-Database-003B57?style=flat-square&logo=sqlite&logoColor=white](https://img.shields.io/badge/SQLite-Database-003B57?style=flat-square\&logo=sqlite\&logoColor=white)">
-&#x20; \<img src="[https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square\&logo=javascript\&logoColor=black)">
-\</p>
+<br><br>
+
+<h1>MASJID JAMI AL ANWAR</h1>
+
+<p>
+<strong>Digital Information & Mosque Management</strong>
+</p>
+
+<p>
+Website informasi dan pengelolaan masjid berbasis web untuk mendukung penyampaian informasi, kegiatan, serta layanan digital masjid.
+</p>
+
+<br>
+
+<img src="https://img.shields.io/badge/Node.js-Runtime-339933?style=flat-square&logo=nodedotjs&logoColor=white">
+<img src="https://img.shields.io/badge/Express.js-Framework-000000?style=flat-square&logo=express&logoColor=white">
+<img src="https://img.shields.io/badge/EJS-Templating-B4CA65?style=flat-square">
+<img src="https://img.shields.io/badge/SQLite-Database-003B57?style=flat-square&logo=sqlite&logoColor=white">
+<img src="https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=black">
+
+</td>
+</tr>
+</table>
+
+</div>
 
 ---
 
@@ -28,30 +47,32 @@ Selain halaman publik, aplikasi dilengkapi dashboard administrator untuk mengelo
 
 ## Technology Stack
 
-| Technology     | Description               |
-| :------------- | :------------------------ |
-| Node.js        | JavaScript Runtime        |
-| Express.js     | Backend Framework         |
-| EJS            | Server-side Templating    |
-| SQLite         | Relational Database       |
-| better-sqlite3 | Database Driver           |
-| HTML5          | Page Structure            |
-| CSS3           | Interface Styling         |
-| JavaScript     | Client-side Functionality |
-| Adhan          | Prayer Time Calculation   |
+| Technology | Description |
+|:---|:---|
+| Node.js | JavaScript Runtime |
+| Express.js | Backend Framework |
+| EJS | Server-side Templating |
+| SQLite | Relational Database |
+| better-sqlite3 | Database Driver |
+| HTML5 | Page Structure |
+| CSS3 | Interface Styling |
+| JavaScript | Client-side Functionality |
+| Adhan | Prayer Time Calculation |
 
 ## Features
 
 ### Public Website
 
-- **Home & Profile** — Informasi dan identitas masjid.
-- **News** — Publikasi berita dan informasi kegiatan.
-- **Gallery** — Dokumentasi kegiatan masjid.
-- **Prayer Schedule** — Jadwal sholat yang diperbarui setiap hari.
-- **Hijri Calendar** — Informasi tanggal berdasarkan kalender Islam.
-- **Profile DKM** — Informasi struktur dan kepengurusan masjid.
-- **Contact** — Formulir pesan dan komunikasi.
-- **Donation** — Informasi infaq dan minat donasi.
+| Feature | Description |
+|:---|:---|
+| Home & Profile | Informasi dan identitas masjid |
+| News | Publikasi berita dan informasi kegiatan |
+| Gallery | Dokumentasi kegiatan masjid |
+| Prayer Schedule | Jadwal sholat yang diperbarui setiap hari |
+| Hijri Calendar | Informasi tanggal berdasarkan kalender Islam |
+| Profile DKM | Informasi struktur dan kepengurusan masjid |
+| Contact | Formulir pesan dan komunikasi |
+| Donation | Informasi infaq dan minat donasi |
 
 ### Admin Dashboard
 
@@ -99,7 +120,7 @@ masjid-jami-al-anwar/
 └── README.md
 ```
 
-*Struktur di atas merupakan gambaran direktori utama proyek.*
+<sub>Struktur di atas merupakan gambaran direktori utama proyek.</sub>
 
 ## Requirements
 
@@ -119,6 +140,8 @@ cd masjid-jami-al-anwar
 ```
 
 ### 2. Environment Configuration
+
+Untuk Windows PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
@@ -151,7 +174,7 @@ Buka website melalui browser:
 http://localhost:3000
 ```
 
-Data yang dimasukkan melalui seed merupakan data contoh dan bukan seluruhnya data resmi masjid.
+<sub>Data yang dimasukkan melalui seed merupakan data contoh dan bukan seluruhnya data resmi masjid.</sub>
 
 ## Administrator Account
 
@@ -173,14 +196,14 @@ Halaman login administrator:
 
 ## Available Commands
 
-| Command                | Description                     |
-| :--------------------- | :------------------------------ |
-| `npm run dev`          | Menjalankan development server  |
-| `npm start`            | Menjalankan production server   |
-| `npm test`             | Menjalankan unit tests          |
-| `npm run db:migrate`   | Menjalankan database migrations |
-| `npm run db:seed`      | Memasukkan data contoh          |
-| `npm run admin:create` | Membuat akun administrator      |
+| Command | Description |
+|:---|:---|
+| `npm run dev` | Menjalankan development server |
+| `npm start` | Menjalankan production server |
+| `npm test` | Menjalankan unit tests |
+| `npm run db:migrate` | Menjalankan database migrations |
+| `npm run db:seed` | Memasukkan data contoh |
+| `npm run admin:create` | Membuat akun administrator |
 
 ## Database Management
 
@@ -285,12 +308,20 @@ Database SQLite dan direktori `public/uploads` harus berada pada persistent volu
 
 ---
 
-\<p align="center">
-&#x20; \<img src="public/img/Logo/LogoMasjid.png" width="65" alt="Masjid Jami Al Anwar">
-&#x20; \<br>\<br>
-&#x20; \<strong>MASJID JAMI AL ANWAR\</strong>
-&#x20; \<br>
-&#x20; Digital Information & Mosque Management
-&#x20; \<br>\<br>
-&#x20; \<sub>Built with Node.js · Express.js · EJS · SQLite\</sub>
-\</p>
+<div align="center">
+
+<img src="public/img/Logo/LogoMasjid.png" width="65" alt="Logo Masjid Jami Al Anwar">
+
+<br>
+
+<strong>MASJID JAMI AL ANWAR</strong>
+
+<p>Digital Information & Mosque Management</p>
+
+<sub>Built with Node.js · Express.js · EJS · SQLite</sub>
+
+<br><br>
+
+<sub>© Masjid Jami Al Anwar. All rights reserved.</sub>
+
+</div>
