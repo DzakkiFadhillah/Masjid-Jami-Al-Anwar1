@@ -1,6 +1,3 @@
-
-# Masjid Jami Al Anwar
-
 <div align="center">
 
 <table width="100%" bgcolor="#f0f7f2" style="border: 1px solid #d6e8da; border-radius: 12px;">
