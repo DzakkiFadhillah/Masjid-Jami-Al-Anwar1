@@ -1,294 +1,54 @@
 # Masjid Jami Al Anwar
 
-<p align="center">
-  <img src="public/img/readme-banner.svg" width="100%" alt="Masjid Jami Al Anwar">
-</p>
-
-<p align="center">
-  Website informasi dan pengelolaan masjid berbasis web untuk mendukung penyampaian informasi, kegiatan, serta layanan digital masjid.
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Node.js-Runtime-339933?style=flat-square&logo=nodedotjs&logoColor=white">
-  <img src="https://img.shields.io/badge/Express.js-Framework-ffffff?style=flat-square&logo=express&logoColor=black">
-  <img src="https://img.shields.io/badge/EJS-Templating-B4CA65?style=flat-square">
-  <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=flat-square&logo=sqlite&logoColor=white">
-  <img src="https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=black">
-</p>
-
----
-
-## Overview
-
-Masjid Jami Al Anwar merupakan aplikasi website berbasis server-rendered yang dikembangkan untuk mendukung digitalisasi informasi dan pengelolaan konten masjid.
-
-Website ini menyediakan informasi profil masjid, berita, galeri kegiatan, jadwal sholat, informasi pengurus DKM, serta layanan kontak dan minat donasi.
-
-Selain halaman publik, aplikasi dilengkapi dashboard administrator untuk mengelola informasi dan konten website secara terpusat.
-
-## Technology Stack
-
-| Technology | Description |
-|:--|:--|
-| Node.js | JavaScript Runtime |
-| Express.js | Backend Framework |
-| EJS | Server-side Templating |
-| SQLite | Relational Database |
-| better-sqlite3 | Database Driver |
-| HTML5 | Page Structure |
-| CSS3 | Interface Styling |
-| JavaScript | Client-side Functionality |
-| Adhan | Prayer Time Calculation |
-
-## Features
-
-### Public Website
-
-- **Home & Profile** — Informasi dan identitas masjid.
-- **News** — Publikasi berita dan informasi kegiatan.
-- **Gallery** — Dokumentasi kegiatan masjid.
-- **Prayer Schedule** — Jadwal sholat yang diperbarui setiap hari.
-- **Hijri Calendar** — Informasi tanggal berdasarkan kalender Islam.
-- **Profile DKM** — Informasi struktur dan kepengurusan masjid.
-- **Contact** — Formulir pesan dan komunikasi.
-- **Donation** — Informasi infaq dan minat donasi.
-
-### Admin Dashboard
-
-- Administrator authentication.
-- Dashboard pengelolaan konten.
-- CRUD berita dan galeri.
-- Pengelolaan data pengurus DKM.
-- Upload dan optimasi gambar ke format WebP.
-- Pengelolaan data menggunakan SQLite.
-
-### Additional Capabilities
+<div align="center">
 
-- Integrasi API Aladhan dengan perhitungan lokal sebagai fallback.
-- Konfigurasi koordinat, zona waktu, dan metode perhitungan jadwal sholat.
-- Kalender Hijriyah menggunakan `Intl.DateTimeFormat`.
-- Import data kegiatan melalui CSV.
+<table width="100%" border="0" cellpadding="0" cellspacing="0">
+<tr>
+<td align="center" bgcolor="#123D2C">
 
-## Project Structure
+<br>
 
-```text
-masjid-jami-al-anwar/
-│
-├── migrations/
-│
-├── public/
-│   ├── css/
-│   ├── img/
-│   │   ├── Logo/
-│   │   │   └── LogoMasjid.png
-│   │   ├── readme-banner.svg
-│   │   ├── masjid/
-│   │   └── pengurus/
-│   ├── js/
-│   └── uploads/
-│
-├── src/
-│   ├── config/
-│   ├── controllers/
-│   ├── db/
-│   │   └── schema.sql
-│   └── services/
-│       └── import-csv.js
-│
-├── views/
-├── .env.example
-├── package.json
-└── README.md
-```
+<img src="public/img/Logo/LogoMasjid.png" width="105" alt="Logo Masjid Jami Al Anwar">
 
-*Struktur di atas merupakan gambaran direktori utama proyek.*
+<br><br>
 
-## Requirements
+<font color="#D8C18A" size="2">D I G I T A L &nbsp; M O S Q U E &nbsp; P L A T F O R M</font>
 
-- Node.js LTS (Node.js 26 atau lebih baru direkomendasikan).
-- npm.
-- Toolchain C/C++ sesuai platform untuk membangun `better-sqlite3` apabila prebuilt binary tidak tersedia.
+<br><br>
 
-## Installation
+<font color="#FFFFFF" size="7"><b>MASJID JAMI</b></font>
 
-### 1. Clone Repository
+<br>
 
-```bash
-git clone <repository-url>
-cd masjid-jami-al-anwar
-```
+<font color="#FFFFFF" size="7"><b>AL ANWAR</b></font>
 
-### 2. Environment Configuration
+<br><br>
 
-```powershell
-Copy-Item .env.example .env
-```
+<font color="#B9D5C2" size="3">INFORMATION · WORSHIP · COMMUNITY</font>
 
-Sesuaikan konfigurasi `.env` dengan kebutuhan proyek, terutama lokasi masjid, koordinat, zona waktu, dan database.
+<br><br>
 
-### 3. Install Dependencies
+<font color="#D8C18A">━━━━━━━━━━━━━━━━━━━━━━━━━━━━</font>
 
-```bash
-npm install
-```
+<br>
 
-### 4. Database Setup
+<font color="#FFFFFF" size="2">A DIGITAL PLATFORM FOR MOSQUE INFORMATION & MANAGEMENT</font>
 
-```bash
-npm run db:migrate
-npm run db:seed
-```
+<br><br>
 
-### 5. Run Development Server
+</td>
+</tr>
+</table>
 
-```bash
-npm run dev
-```
+<br>
 
-Buka website melalui browser:
+Website informasi dan pengelolaan masjid berbasis web untuk mendukung penyampaian informasi, kegiatan, serta layanan digital masjid.
 
-```text
-http://localhost:3000
-```
+<br>
 
-Data yang dimasukkan melalui seed merupakan data contoh dan bukan seluruhnya data resmi masjid.
+<img src="https://img.shields.io/badge/Node.js-Runtime-339933?style=flat-square&logo=nodedotjs&logoColor=white">
+<img src="https://img.shields.io/badge/Express.js-Framework-ffffff?style=flat-square&logo=express&logoColor=black">
+<img src="https://img.shields.io/badge/EJS-Templating-B4CA65?style=flat-square">
+<img src="https://img.shields.io/badge/SQLite-Database-003B57?style=flat-square&logo=sqlite&logoColor=white">
 
-## Administrator Account
-
-Akun administrator tidak dibuat secara otomatis ketika proses seed dijalankan.
-
-Untuk membuat akun administrator:
-
-```bash
-npm run admin:create
-```
-
-Masukkan username dan kata sandi dengan panjang minimal 12 karakter.
-
-Halaman login administrator:
-
-```text
-/admin/login
-```
-
-## Available Commands
-
-| Command | Description |
-|:--|:--|
-| `npm run dev` | Menjalankan development server |
-| `npm start` | Menjalankan production server |
-| `npm test` | Menjalankan unit tests |
-| `npm run db:migrate` | Menjalankan database migrations |
-| `npm run db:seed` | Memasukkan data contoh |
-| `npm run admin:create` | Membuat akun administrator |
-
-## Database Management
-
-Database utama menggunakan SQLite dengan pengelolaan skema melalui direktori `migrations/`.
-
-Skema awal tersedia pada:
-
-```text
-src/db/schema.sql
-```
-
-Data berita dan galeri dapat dimasukkan menggunakan seed tanpa menghapus data yang sudah tersimpan.
-
-### Profile DKM
-
-Halaman profil pengurus tersedia melalui:
-
-```text
-/profil-dkm
-```
-
-Pengelolaan data dilakukan melalui:
-
-```text
-/admin/pengurus
-```
-
-Informasi yang dapat diperbarui meliputi:
-
-- Nama dan jabatan pengurus.
-- Tingkat kepengurusan.
-- Masa bakti.
-- Urutan tampilan.
-- Nomor WhatsApp.
-- Foto profil.
-- Status publikasi.
-
-Foto pengurus yang diunggah melalui dashboard akan diproses menjadi WebP dengan ukuran 600 × 750 piksel.
-
-**Catatan:** Seed awal memasukkan Drs. KH. Mursyid Anwar dan Bpk. Rachman. Anggota lainnya merupakan data contoh yang perlu diperiksa dan disesuaikan sebelum website dipublikasikan.
-
-Foto seed menggunakan pola nama:
-
-```text
-public/img/pengurus/<slug-nama>.jpg
-```
-
-Jika foto belum tersedia, website akan menampilkan avatar pengganti.
-
-## CSV Import
-
-Parser kegiatan tersedia pada:
-
-```text
-src/services/import-csv.js
-```
-
-Format header CSV:
-
-```csv
-title,description,starts_at,location
-```
-
-Ketentuan impor:
-
-- Format waktu menggunakan ISO 8601.
-- Ukuran file maksimal 1 MB.
-- Maksimal 1.000 baris data.
-
-## Security
-
-Beberapa mekanisme keamanan yang diterapkan:
-
-- Session management menggunakan SQLite.
-- Cookie `HttpOnly` dan `SameSite=Lax`.
-- CSRF protection berbasis session.
-- Helmet untuk HTTP security headers.
-- Rate limiting pada formulir dan autentikasi.
-- Validasi input pengguna.
-- Prepared statements untuk query database.
-- Output EJS menggunakan escaping.
-- Password administrator disimpan menggunakan hash bcrypt.
-
-## Production Configuration
-
-Sebelum melakukan deployment, pastikan konfigurasi berikut sudah disesuaikan:
-
-- `NODE_ENV=production`
-- `SESSION_SECRET` menggunakan nilai acak minimal 32 karakter.
-- `DB_PATH` mengarah ke lokasi database persisten.
-- Detail identitas dan informasi website.
-- Koordinat masjid.
-- Zona waktu.
-- Metode perhitungan jadwal sholat.
-- Harga emas.
-
-Gunakan HTTPS melalui reverse proxy.
-
-Database SQLite dan direktori `public/uploads` harus berada pada persistent volume dengan izin baca dan tulis yang sesuai untuk user aplikasi.
-
-**Donation Notice:** Fitur donasi hanya digunakan untuk menyimpan informasi dan minat donatur. Website ini tidak menyediakan sistem pembayaran online.
-
----
-
-<p align="center">
-  <strong>MASJID JAMI AL ANWAR</strong>
-  <br>
-  Digital Information & Mosque Management
-  <br><br>
-  <sub>Built with Node.js · Express.js · EJS · SQLite</sub>
-</p>
+</div>
