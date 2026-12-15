@@ -1,10 +1,8 @@
 # Masjid Jami Al Anwar
 
 <p align="center">
-  <img src="public/img/Logo/LogoMasjid.png" width="115" alt="Logo Masjid Jami Al Anwar">
+  <img src="public/img/readme-banner.svg" width="100%" alt="Masjid Jami Al Anwar">
 </p>
-
-<h3 align="center">MASJID JAMI AL ANWAR</h3>
 
 <p align="center">
   Website informasi dan pengelolaan masjid berbasis web untuk mendukung penyampaian informasi, kegiatan, serta layanan digital masjid.
@@ -12,7 +10,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Node.js-Runtime-339933?style=flat-square&logo=nodedotjs&logoColor=white">
-  <img src="https://img.shields.io/badge/Express.js-Framework-000000?style=flat-square&logo=express&logoColor=white">
+  <img src="https://img.shields.io/badge/Express.js-Framework-ffffff?style=flat-square&logo=express&logoColor=black">
   <img src="https://img.shields.io/badge/EJS-Templating-B4CA65?style=flat-square">
   <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=flat-square&logo=sqlite&logoColor=white">
   <img src="https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=black">
@@ -83,6 +81,7 @@ masjid-jami-al-anwar/
 │   ├── img/
 │   │   ├── Logo/
 │   │   │   └── LogoMasjid.png
+│   │   ├── readme-banner.svg
 │   │   ├── masjid/
 │   │   └── pengurus/
 │   ├── js/
@@ -92,6 +91,7 @@ masjid-jami-al-anwar/
 │   ├── config/
 │   ├── controllers/
 │   ├── db/
+│   │   └── schema.sql
 │   └── services/
 │       └── import-csv.js
 │
@@ -104,8 +104,6 @@ masjid-jami-al-anwar/
 *Struktur di atas merupakan gambaran direktori utama proyek.*
 
 ## Requirements
-
-Pastikan perangkat sudah memiliki:
 
 - Node.js LTS (Node.js 26 atau lebih baru direkomendasikan).
 - npm.
@@ -159,7 +157,7 @@ Data yang dimasukkan melalui seed merupakan data contoh dan bukan seluruhnya dat
 
 Akun administrator tidak dibuat secara otomatis ketika proses seed dijalankan.
 
-Untuk membuat akun administrator, jalankan:
+Untuk membuat akun administrator:
 
 ```bash
 npm run admin:create
@@ -288,8 +286,6 @@ Database SQLite dan direktori `public/uploads` harus berada pada persistent volu
 ---
 
 <p align="center">
-  <img src="public/img/Logo/LogoMasjid.png" width="65" alt="Masjid Jami Al Anwar">
-  <br><br>
   <strong>MASJID JAMI AL ANWAR</strong>
   <br>
   Digital Information & Mosque Management
