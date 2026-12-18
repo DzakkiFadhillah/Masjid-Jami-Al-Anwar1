@@ -2,7 +2,6 @@
 <html lang="id">
 <head>
   <%- include('../partials/head') %>
-  <link rel="stylesheet" href="/css/dkm.css">
 </head>
 <body class="home-page">
   <%- include('../partials/header') %>
@@ -16,19 +15,6 @@
           <a class="feature-card" href="/berita"><span class="feature-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-3-2.2-7.4-2.7-11-1.2v17c3.6-1.5 8-1 11 1.2 3-2.2 7.4-2.7 11-1.2v-17C23.4 6.3 19 6.8 16 9Z"/><path d="M16 9v17"/><path d="M8.5 12.5c1.7-.4 3.5-.2 5 .4m-5 3c1.7-.4 3.5-.2 5 .4m10-3c-1.7-.4-3.5-.2-5 .4m5 3c-1.7-.4-3.5-.2-5 .4"/></svg></span><h3>Ilmu & kegiatan</h3><p>Ikuti kabar kajian, kegiatan, dan program masjid.</p><span class="text-link">Baca berita →</span></a>
           <a class="feature-card" href="/donasi"><span class="feature-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 14.5c-1.9-2.2-4.7-2.7-6.2-.9-1.6 1.9-.5 4.3 1.1 5.7L16 24l5.1-4.7c1.6-1.4 2.7-3.8 1.1-5.7-1.5-1.8-4.3-1.3-6.2.9Z"/><path d="M4.5 20.5h5l3.2 2.2c.7.5 1.7.5 2.4 0l1.2-.8h4.2c1.2 0 2.2-.9 2.2-2.1v-.2m-18.2 4 3-3.1m20.2 3.1-3-3.1m-4.2-.9h4.4c1.1 0 2 .8 2 1.9s-.9 1.9-2 1.9h-5.1l-4.1 2.2c-1 .5-2.2.5-3.2 0l-4.8-2.5"/></svg></span><h3>Kepedulian</h3><p>Temukan informasi tentang program infaq dan kegiatan sosial masjid.</p><span class="text-link">Infaq & donasi →</span></a>
         </div>
-      </div>
-    </section>
-    <%- include('../partials/dkm-profile', { members: dkmMembers, compactProfile: true }) %>
-    <section class="section section-soft">
-      <div class="container">
-        <div class="section-heading"><div><span class="eyebrow">Cerita dari masjid</span><h2>Kabar & kegiatan</h2></div><a class="text-link" href="/berita">Semua berita →</a></div>
-        <% if (posts.length) { %>
-          <div class="card-carousel" data-card-carousel role="region" aria-roledescription="carousel" aria-label="Kabar dan kegiatan">
-            <div class="news-grid" data-carousel-track tabindex="0">
-              <% posts.forEach((post) => { %><article class="news-card" data-carousel-item><a class="news-image" href="/berita/<%= post.slug %>"><% if (post.image) { %><img src="<%= post.image %>" alt="" loading="lazy"><% } else { %><span aria-hidden="true">✦</span><% } %></a><div class="news-content"><time><%= new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium' }).format(new Date(`${post.created_at.replace(' ', 'T')}Z`)) %></time><h3><a href="/berita/<%= post.slug %>"><%= post.title %></a></h3><p><%= post.excerpt %></p><a class="text-link" href="/berita/<%= post.slug %>">Baca selengkapnya →</a></div></article><% }) %>
-            </div>
-          </div>
-        <% } else { %><p class="empty-state">Berita dan kegiatan terbaru akan ditampilkan di sini.</p><% } %>
       </div>
     </section>
     <section class="section">

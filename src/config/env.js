@@ -28,6 +28,11 @@ export const env = {
     whatsapp: (process.env.SITE_WHATSAPP || '6287825994454').replace(/\D/g, ''),
     email: process.env.SITE_EMAIL || 'info@masjid-alanwar.example',
     timezone: process.env.SITE_TIMEZONE || 'Asia/Jakarta',
+        jumat: {
+      time: (process.env.JUMAT_TIME || '11.45').trim(),
+      khatib: (process.env.JUMAT_KHATIB || '').trim(),
+      imam: (process.env.JUMAT_IMAM || '').trim(),
+    },
   },
   prayer: {
     latitude: numberFromEnv('PRAYER_LATITUDE', -6.2088),
