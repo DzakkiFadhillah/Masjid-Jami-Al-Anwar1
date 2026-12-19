@@ -7,7 +7,7 @@
       <a class="brand brand-footer" href="/"><img class="brand-mark" src="/img/Logo/LogoMasjid.png" alt="" width="48" height="48"><span><strong><%= site.name %></strong><small><%= site.tagline %></small></span></a>
       <p>Tempat ibadah, menuntut ilmu, dan merajut kepedulian.</p>
     </div>
-    <div><h2>Hubungi kami</h2><% if (!currentPath.startsWith('/admin') && currentPath !== '/') { %><p><%= site.address %></p><% } %><p><a href="tel:<%= site.phone.replace(/\s/g, '') %>"><%= site.phone %></a></p><p><a href="mailto:<%= site.email %>"><%= site.email %></a></p></div>
+    <div><h2>Hubungi kami</h2><% if (!currentPath.startsWith('/admin')) { %><p><%= site.address %></p><% } %><p><a href="tel:<%= site.phone.replace(/\s/g, '') %>"><%= site.phone %></a></p><p><a href="mailto:<%= site.email %>"><%= site.email %></a></p></div>
     <div><h2>Tautan</h2><p><a href="/jadwal-sholat">Jadwal sholat</a></p><p><a href="/donasi">Infaq & donasi</a></p><p><a href="/admin/login">Admin</a></p></div>
   </div>
   <div class="container footer-bottom"><span>© <%= new Date().getFullYear() %> <%= site.name %></span><span>Dibangun untuk jamaah dan masyarakat.</span></div>

@@ -84,7 +84,7 @@ if (reducedMotion.matches || !('IntersectionObserver' in window)) {
       entry.target.classList.add('is-visible');
       observer.unobserve(entry.target);
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -28px 0px' });
+  }, { threshold: 0.01, rootMargin: '0px 0px -28px 0px' });
   const revealGroups = new Map();
   revealElements.forEach((element) => {
     const parent = element.parentElement;

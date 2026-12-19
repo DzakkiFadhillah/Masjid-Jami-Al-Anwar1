@@ -8,6 +8,7 @@ import { contentModel } from '../models/content.js';
 import { getHijriDate } from '../services/hijri.js';
 import { getPrayerScheduleFromApi } from '../services/prayer.js';
 import { getVisiblePengurus } from './pengurus-controller.js';
+import { getJumatList, getJumatToday } from '../services/jumat.js';
 
 const projectRoot = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const masjidPhotoDirectory = join(projectRoot, 'public', 'img', 'masjid');
@@ -40,11 +41,17 @@ export async function home(_req, res) {
     hijriDate: getHijriDate(new Date(), site.timezone),
     bannerPhotos: getMasjidPhotos(),
     dkmMembers: getVisiblePengurus(),
+    jumatToday: getJumatToday(site.timezone),
   });
 }
 
 export function profile(_req, res) {
-  res.render('pages/profile', { title: 'Profile Masjid' });
+  const members = getVisiblePengurus();
+  res.render('pages/profile', {
+    title: 'Profile Masjid',
+    members,
+    chairman: members.find((person) => person.tingkat === 1),
+  });
 }
 
 export async function prayerSchedule(_req, res) {
@@ -53,6 +60,14 @@ export async function prayerSchedule(_req, res) {
     title: 'Jadwal Sholat',
     prayerData: prayers,
     hijriDate: getHijriDate(new Date(), site.timezone),
+  });
+}
+
+export function jumatSchedule(_req, res) {
+  const jumat = getJumatList(site.timezone);
+  return res.render('pages/jumat', {
+    title: `Jadwal Sholat Jumat${jumat.tahun ? ' ' + jumat.tahun : ''}`,
+    jumat,
   });
 }
 

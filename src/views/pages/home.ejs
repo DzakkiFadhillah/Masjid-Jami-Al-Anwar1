@@ -7,6 +7,13 @@
   <%- include('../partials/header') %>
   <main>
     <%- include('../partials/hero-banner', { bannerPhotos, prayerData }) %>
+        <% if (jumatToday) { %>
+    <section class="jumat-today"><div class="container"><div class="jumat-today__box">
+      <div><span class="eyebrow">Hari ini Jumat</span><strong>Sholat Jumat<%= jumatToday.waktu ? ' · Dzuhur ' + jumatToday.waktu + ' WIB' : '' %></strong></div>
+      <dl><div><dt>Khatib &amp; Imam</dt><dd><%= jumatToday.khatib || 'Akan diumumkan' %></dd></div><div><dt>Mu'adzin &amp; Bilal</dt><dd><%= jumatToday.muadzin || 'Akan diumumkan' %></dd></div></dl>
+      <a class="text-link" href="/jadwal-sholat-jumat">Lihat jadwal Jumat →</a>
+    </div></div></section>
+    <% } %>
     <section class="section">
       <div class="container">
         <div class="section-heading"><div><span class="eyebrow">Mari berbuat kebaikan</span><h2>Masjid yang terbuka untuk semua</h2></div><p>Dari sholat berjamaah hingga kegiatan sosial, setiap langkah kebaikan dimulai dari kebersamaan.</p></div>

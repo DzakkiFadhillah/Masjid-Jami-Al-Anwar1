@@ -1,0 +1,165 @@
+.prayer-actions {
+  margin: 0 0 18px;
+}
+.jumat-today {
+  padding: 8px 0 0;
+}
+.jumat-today__box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  border-radius: 13px;
+  box-shadow: 0 9px 28px rgb(23 53 43 / 4%);
+}
+.jumat-today__box .eyebrow {
+  display: block;
+  margin-bottom: 2px;
+}
+.jumat-today__box strong {
+  color: var(--green-950);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+}
+.jumat-today__box dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 0;
+}
+.jumat-today__box dl > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.jumat-today__box dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.jumat-today__box dd {
+  margin: 0;
+  color: var(--green-900);
+  font-weight: 750;
+}
+
+@media (min-width: 800px) {
+  .jumat-today__box {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+}
+.jumat-page {
+  max-width: 900px;
+}
+.jumat-month {
+  margin: 26px 0 10px;
+  color: var(--green-950);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.jumat-month:first-child {
+  margin-top: 0;
+}
+.jumat-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+.jumat-table th,
+.jumat-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 0.94rem;
+  vertical-align: top;
+}
+.jumat-table thead th {
+  color: var(--green-950);
+  background: var(--green-100);
+  font-size: 0.82rem;
+}
+.jumat-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.jumat-table tbody th {
+  color: var(--green-950);
+  font-weight: 750;
+  white-space: nowrap;
+}
+.jumat-table td {
+  color: var(--green-900);
+  font-weight: 650;
+}
+.jumat-table tr.is-past > * {
+  opacity: 0.55;
+}
+.jumat-table tr.is-today > *,
+.jumat-table tr.is-next > * {
+  background: var(--green-100);
+}
+.jumat-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  color: #15241d;
+  background: #f0d48f;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+:root[data-theme="dark"] .jumat-today__box,
+:root[data-theme="dark"] .jumat-table {
+  background: #172720;
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .jumat-today__box strong,
+:root[data-theme="dark"] .jumat-today__box dd,
+:root[data-theme="dark"] .jumat-month,
+:root[data-theme="dark"] .jumat-table tbody th,
+:root[data-theme="dark"] .jumat-table td,
+:root[data-theme="dark"] .jumat-table thead th {
+  color: var(--ink);
+}
+:root[data-theme="dark"] .jumat-table thead th,
+:root[data-theme="dark"] .jumat-table tr.is-today > *,
+:root[data-theme="dark"] .jumat-table tr.is-next > * {
+  background: rgb(255 255 255 / 6%);
+}
+@media (max-width: 599px) {
+  .jumat-table th,
+  .jumat-table td {
+    padding: 10px 12px;
+    font-size: 0.88rem;
+  }
+  .jumat-table tbody th {
+    white-space: normal;
+  }
+}
+.jumat-notes {
+  margin-top: 22px;
+  padding: 14px 18px;
+  color: var(--muted);
+  background: var(--green-100);
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+.jumat-notes strong {
+  color: var(--green-950);
+}
+.jumat-notes ol {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+:root[data-theme="dark"] .jumat-notes {
+  background: rgb(255 255 255 / 6%);
+}
+:root[data-theme="dark"] .jumat-notes strong {
+  color: var(--ink);
+}
