@@ -67,9 +67,9 @@ app.use((req, res, next) => {
   res.locals.adminUser = req.session.user || null;
   next();
 });
+const multipartAdmin = /^\/admin\/(berita|galeri|pengurus)(\/\d+)?$/;
 app.use((req, res, next) => {
-  if (req.method === 'POST' && (req.path === '/admin/berita'
-    || req.path === '/admin/pengurus' || req.path.startsWith('/admin/pengurus/'))) return next();
+  if (req.method === 'POST' && multipartAdmin.test(req.path)) return next();
   return csrfProtection(req, res, next);
 });
 app.use('/', publicRoutes);

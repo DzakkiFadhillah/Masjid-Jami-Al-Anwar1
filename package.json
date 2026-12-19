@@ -15,6 +15,8 @@
     "admin:create": "node src/db/create-admin.js"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.1",
     "adhan": "^4.4.3",
     "bcrypt": "^6.0.0",
     "better-sqlite3": "^12.2.0",
@@ -28,6 +30,5 @@
     "helmet": "^8.1.0",
     "multer": "^2.0.2",
     "sharp": "^0.34.3"
-  },
-  "devDependencies": {}
+  }
 }
